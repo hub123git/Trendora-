@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trendora - Fashion for Everyone</title>
+<style>
+    body {
+        font-family: 'Poppins', sans-serif;
+        margin: 0;
+        background-color: #fff8fb;
+    }
+    header {
+        background-image: url("https://images.unsplash.com/photo-1520975918311-6c83b3b0b060?auto=format&fit=crop&w=1200&q=80");
+        color: white;
+        padding: 40px 0;
+        text-align: center;
+        background-size: cover;
+        background-position: center;
+    }
+    header h1 {
+        background: rgba(0,0,0,0.4);
+        display: inline-block;
+        padding: 10px 20px;
+        border-radius: 10px;
+    }
+    nav {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: rgb(221, 130, 176);
+        padding: 10px;
+        flex-wrap: wrap;
+    }
+    nav a {
+        color: white;
+        padding: 14px 20px;
+        text-decoration: none;
+        text-transform: uppercase;
+        font-weight: bold;
+    }
+    nav a:hover {
+        background-color: thistle;
+        color:black;
+        border-radius: 5px;
+    }
+    .wishlist-icon {
+        font-size: 22px;
+        margin-left: 20px;
+    }
+    .container {
+        padding: 20px;
+    }
+    section {
+        display: none;
+    }
+    .active {
+        display: block;
+        margin-top: 20px;
+    }
+    .category-buttons {
+        text-align: center;
+        margin: 20px 0;
+    }
+    .category-buttons button {
+        background-color: #e17ca6;
+        border: none;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 20px;
+        cursor: pointer;
+        margin: 5px;
+    }
+    .category-buttons button:hover {
+        background-color: #c7618f;
+    }
+    .products {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .card {
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        width: 200px;
+        margin: 15px;
+        text-align: center;
+        padding: 10px;
+        transition: transform 0.2s ease;
+    }
+    .card:hover {
+        transform: scale(1.05);
+    }
+    .card img {
+        width: 100%;
+        border-radius: 10px;
+        height: 230px;
+        object-fit: cover;
+    }
+    .heart-btn {
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-size: 22px;
+        color: #e17ca6;
+    }
+    .heart-btn:hover {
+        color: #c7618f;
+    }
+    .btn {
+        background: #e17ca6;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+    .btn:hover {
+        background: #c7618f;
+    }
+    ul {
+        list-style: none;
+        padding: 0;
+    }
+    ul li {
+        background: #ffe5f0;
+        margin: 8px 0;
+        padding: 10px;
+        border-radius: 10px;
+    }
+    .about {
+        text-align: center;
+        line-height: 1.6;
+    }
+    .about img {
+        width: 80%;
+        border-radius: 15px;
+        margin-top: 20px;
+    }
+    .offers, .blog {
+        text-align: center;
+    }
+    #searchInput {
+        transition: all 0.3s ease;
+    }
+    #searchInput:focus {
+        background-color: white;
+        width: 260px;
+    }
+    #suggestionsBox {
+        position: absolute;
+        background: white;
+        top: 38px;
+        left: 0;
+        width: 100%;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        z-index: 1000;
+        display: none;
+        max-height: 220px;
+        overflow-y: auto;
+    }
+    .suggestion-item {
+        padding: 10px 15px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        transition: background 0.2s;
+    }
+    .suggestion-item:hover {
+        background: #ffe5f0;
+    }
+    .suggestion-item img {
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
+        object-fit: cover;
+    }
+    #cartItems li {
+        background: #fff0f6;
+        margin: 8px 0;
+        padding: 10px;
+        border-radius: 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .cart-btn {
+        background: #e17ca6;
+        color: white;
+        border: none;
+        padding: 5px 10px;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+    .cart-btn:hover {
+        background: #c7618f;
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>🛍️ Trendora - Fashion for Everyone</h1>
+</header>
+
+<nav>
+    <b>
+        <a href="#" onclick="showSection('home')">Home</a>
+        <a href="#" onclick="showSection('products')">Products</a>
+        <a href="#" onclick="showSection('about')">About Us</a>
+        <a href="#" onclick="showSection('blog')">Style Blog</a>
+    </b>
+
+    <div style="position: relative; margin-left: 20px;">
+        <input type="text" id="searchInput" placeholder="Search products..." oninput="showSuggestions()" onkeydown="handleSearchEnter(event)" style="padding:8px 35px 8px 15px; border:none; border-radius:20px; width:220px; outline:none;">
+        <span style="position:absolute; right:10px; top:6px; color:#777;">🔍</span>
+        <div id="suggestionsBox"></div>
+    </div>
+
+    <a href="#" onclick="showSection('wishlist')" class="wishlist-icon">❤️</a>
+    <a href="#" onclick="showSection('cart')" class="wishlist-icon">🛒</a>
+</nav>
+
+
+
+<div class="container">
+
+
+   <section id="home" class="active" style="padding:0; margin:0;">
+   <div style="
+        background: url('back.avif');
+        height: 90vh;
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        position: relative;
+        color: white;">
+        
+       
+        <div style="
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom right, rgba(0,0,0,0.4), rgba(0,0,0,0.6));
+            border-radius: 0;">
+        </div>
+
+        <div style="position: relative; max-width: 700px; padding: 20px;">
+            <h1 style="font-size: 55px; margin: 0; font-weight: 700; animation: fadeUp 1s;">
+                Discover Your Style
+            </h1>
+            <p style="font-size: 20px; margin-top: 15px; animation: fadeUp 1.3s;">
+                Trendora brings fashion for every mood—chic, bold, and unforgettable.
+            </p>
+
+            <button onclick="showSection('products')" style="
+                margin-top: 25px;
+                padding: 12px 30px;
+                font-size: 18px;
+                border: none;
+                border-radius: 30px;
+                background: linear-gradient(135deg, #ff99c8, #e17ca6);
+                color: white;
+                cursor: pointer;
+                animation: fadeUp 1.6s;
+                box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+                transition: 0.3s;">
+                Shop Now →
+            </button>
+        </div>
+    </div>
+    
+    <style>
+    @keyframes fadeUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    </style>
+</section>
+
+
+    <section id="products">
+        <h2 style="text-align:center;">Explore Our Collections</h2>
+        <div class="category-buttons">
+            <button onclick="showCategory('women')">👗 Women</button>
+            <button onclick="showCategory('men')">👔 Men</button>
+            <button onclick="showCategory('kids')">🧒 Kids</button>
+        </div>
+        <div id="productList" class="products"></div>
+    </section>
+
+    <section id="wishlist">
+        <h2>Your Wishlist ❤️</h2>
+        <ul id="wishlistItems"></ul>
+    </section>
+
+    <section id="cart">
+        <h2>Your Shopping Cart 🛒</h2>
+        <ul id="cartItems"></ul>
+        <div style="text-align:center; margin-top:20px;">
+            <button class="btn" onclick="placeOrder()">Place Order</button>
+        </div>
+    </section>
+
+    
+
+    <section id="about" class="about">
+        <div style="
+        background: url('back.avif');
+        height: 90vh;
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        position: relative;
+        color: white;">
+        
+       
+        <div style="
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom right, rgba(0,0,0,0.4), rgba(0,0,0,0.6));
+            border-radius: 0;">
+        </div>
+
+        <div style="position: relative; max-width: 700px; padding: 20px;">
+            <h1 style="font-size: 55px; margin: 0; font-weight: 700; animation: fadeUp 1s;">
+             About Trendora   
+            </h1>
+            <p style="font-size: 20px; margin-top: 15px; animation: fadeUp 1.3s;">
+              At <b>Trendora</b>, fashion meets comfort. We bring you carefully curated styles that empower confidence and creativity.<br>
+        Whether it's chic women’s wear, bold men’s fashion, or adorable kids’ outfits, Trendora has it all. <br>
+        Our mission is to make every outfit a statement, every look unforgettable.  
+            </p>
+        
+        
+    </section>
+
+    <section id="blog" class="blog">
+        <h2>🌟 Trendora Style Blog</h2>
+        <p style="font-size: 18px; color: #555;">
+            Get inspired with the latest trends, outfit ideas, and styling secrets from our fashion experts.
+        </p>
+        <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:20px; margin-top:30px;">
+        
+        <div style="background:white; width:280px; border-radius:15px; box-shadow:0 2px 6px rgba(0,0,0,0.1); overflow:hidden;">
+            <img src="winter.webp" width="100%">
+            <div style="padding:15px;">
+                <h3>✨ Winter Layering Made Easy</h3>
+                <p style="font-size:14px;">Beat the chill with cozy layers that don’t compromise on style! Pair oversized sweaters with sleek boots for a classy yet comfy winter look.</p>
+                <p style="color:#e17ca6; font-weight:bold;">#WinterVibes #CozyFashion</p>
+            </div>
+        </div>
+
+        
+        <div style="background:white; width:280px; border-radius:15px; box-shadow:0 2px 6px rgba(0,0,0,0.1); overflow:hidden;">
+            <img src="desk.jpg" width="100%">
+            <div style="padding:15px;">
+                <h3>💄 From Desk to Dinner</h3>
+                <p style="font-size:14px;">Transform your 9-to-5 outfit into a chic evening look. Swap sneakers for heels, add a bold lip, and let your confidence shine!</p>
+                <p style="color:#e17ca6; font-weight:bold;">#TrendyTransitions #OfficeToOut</p>
+            </div>
+        </div>
+
+       
+        <div style="background:white; width:280px; border-radius:15px; box-shadow:0 2px 6px rgba(0,0,0,0.1); overflow:hidden;">
+            <img src="color.webp" width="100%">
+            <div style="padding:15px;">
+                <h3>🌈 Color Crush</h3>
+                <p style="font-size:14px;">This season is all about bold hues! Try pairing pastels with neons or contrasting tones to make your outfit pop.</p>
+                <p style="color:#e17ca6; font-weight:bold;">#ColorPlay #TrendAlert</p>
+            </div>
+        </div>
+    </div>
+
+    <div style="text-align:center; margin-top:30px;">
+        <p style="font-size:16px;">👗 Stay tuned for weekly style updates and exclusive tips only at <b>Trendora</b>!</p>
+        <button class="btn" onclick="alert('Subscribed! You’ll now receive weekly fashion tips ❤️')">Subscribe to Blog</button>
+    </div>
+    </section>
+
+</div>
+
+<script>
+function showSection(id) {
+    document.querySelectorAll('section').forEach(sec => sec.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+}
+
+
+const categories = {
+    women: [
+        {name:"Floral Dress", img:"floral.jpg", price: 1999},
+        {name:"Leather Handbag", img:"leather.jpg", price: 3999},
+        {name:"Heels", img:"heels.webp", price: 1999}
+    ],
+    men: [
+        {name:"Denim Jacket", img:"jacket.jpg", price: 2999},
+        {name:"Casual Sneakers", img:"sneakers.jpg", price: 999},
+        {name:"Formal Suit", img:"suit.webp", price: 5999}
+    ],
+    kids: [
+        {name:"Kids Hoodie", img:"hoodie.webp", price: 1999},
+        {name:"Cute Dress", img:"cute.webp", price: 2999},
+        {name:"Baby Shoes", img:"baby.avif", price: 999}
+    ]
+};
+
+function showCategory(category) {
+    const productList = document.getElementById('productList');
+    productList.innerHTML = "";
+    categories[category].forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'card';
+        div.innerHTML = `
+            <img src="${item.img}" alt="${item.name}">
+            <h3>${item.name}</h3>
+           <p style="font-weight:bold; color:#e17ca6;">${formatINR(item.price)}</p>
+
+            <div>
+                <button class="heart-btn" onclick="addToWishlist('${item.name}')">❤️</button>
+                <button class="cart-btn" onclick="addToCart('${item.name}')">🛍️</button>
+            </div>
+        `;
+        productList.appendChild(div);
+    });
+}
+
+
+const wishlist = [];
+function addToWishlist(item) {
+    if (!wishlist.includes(item)) {
+        wishlist.push(item);
+        const li = document.createElement('li');
+        li.textContent = item;
+        document.getElementById('wishlistItems').appendChild(li);
+        alert(item + " added to wishlist ❤️");
+    } else {
+        alert("Already in wishlist!");
+    }
+}
+
+
+const allProducts = [...categories.women, ...categories.men, ...categories.kids];
+const suggestionsBox = document.getElementById('suggestionsBox');
+const searchInput = document.getElementById('searchInput');
+const productList = document.getElementById('productList');
+
+function showSuggestions() {
+    const query = searchInput.value.toLowerCase().trim();
+    suggestionsBox.innerHTML = '';
+    if (query === '') {
+        suggestionsBox.style.display = 'none';
+        return;
+    }
+    const results = allProducts.filter(p => p.name.toLowerCase().includes(query));
+    if (results.length === 0) {
+        suggestionsBox.innerHTML = "<div style='padding:10px; color:#999;'>No matches found 😕</div>";
+        suggestionsBox.style.display = 'block';
+        return;
+    }
+    results.forEach(p => {
+        const item = document.createElement('div');
+        item.className = 'suggestion-item';
+        item.innerHTML = `<img src="${p.img}" alt="${p.name}"><span>${p.name}</span>`;
+        item.onclick = () => {
+            searchInput.value = p.name;
+            suggestionsBox.style.display = 'none';
+            performSearch(p.name);
+        };
+        suggestionsBox.appendChild(item);
+    });
+    suggestionsBox.style.display = 'block';
+}
+
+function handleSearchEnter(e) {
+    if (e.key === 'Enter') {
+        e.preventDefault();
+        performSearch(searchInput.value.trim());
+    }
+}
+
+function performSearch(query) {
+    showSection('products');
+    suggestionsBox.style.display = 'none';
+    productList.innerHTML = "";
+
+    const results = allProducts.filter(p => p.name.toLowerCase().includes(query.toLowerCase()));
+    if (results.length === 0) {
+        productList.innerHTML = "<p style='text-align:center; font-size:18px; color:#999;'>No products found 😕</p>";
+        return;
+    }
+
+    results.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'card';
+        div.innerHTML = `
+            <img src="${item.img}" alt="${item.name}">
+            <h3>${item.name}</h3>
+            <p style="font-weight:bold; color:#e17ca6;">₹${item.price.toFixed(2)}</p>
+            <div>
+                <button class="heart-btn" onclick="addToWishlist('${item.name}')">❤️</button>
+                <button class="cart-btn" onclick="addToCart('${item.name}')">🛍️</button>
+            </div>
+        `;
+        productList.appendChild(div);
+    });
+}
+
+document.addEventListener('click', (e) => {
+    if (!e.target.closest('#searchInput') && !e.target.closest('#suggestionsBox')) {
+        suggestionsBox.style.display = 'none';
+    }
+});
+
+const cart = [];
+function addToCart(itemName) {
+    const product = allProducts.find(p => p.name === itemName);
+    const existing = cart.find(p => p.name === itemName);
+    if (existing) {
+        existing.qty++;
+    } else {
+        cart.push({ name: product.name, price: product.price, qty: 1 });
+    }
+    renderCart();
+    alert(product.name + " added to your cart 🛍️");
+}
+
+function renderCart() {
+    const list = document.getElementById('cartItems');
+    list.innerHTML = "";
+    if (cart.length === 0) {
+        list.innerHTML = "<p style='text-align:center; color:#999;'>Your cart is empty.</p>";
+        return;
+    }
+    cart.forEach((item, index) => {
+        const li = document.createElement('li');
+        li.innerHTML = `
+            <span>${item.name} - ₹${item.price.toFixed(2)} (x${item.qty})</span>
+            <div>
+                <button class="cart-btn" onclick="changeQty(${index}, 1)">+</button>
+                <button class="cart-btn" onclick="changeQty(${index}, -1)">-</button>
+                <button class="cart-btn" onclick="removeFromCart(${index})">❌</button>
+            </div>
+        `;
+        list.appendChild(li);
+    });
+
+   
+    const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+    const totalDiv = document.createElement('div');
+    totalDiv.style.textAlign = 'center';
+    totalDiv.style.fontWeight = 'bold';
+    totalDiv.style.marginTop = '10px';
+    totalDiv.innerHTML = `Total: ₹${total.toFixed(2)}`;
+    list.appendChild(totalDiv);
+}
+
+function changeQty(index, delta) {
+    cart[index].qty += delta;
+    if (cart[index].qty <= 0) cart.splice(index, 1);
+    renderCart();
+}
+
+function removeFromCart(index) {
+    cart.splice(index, 1);
+    renderCart();
+}
+
+function placeOrder() {
+    if (cart.length === 0) {
+        alert("Your cart is empty! 🛒");
+        return;
+    }
+    const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+    alert(`🎉 Order placed successfully!\nTotal: ₹${total.toFixed(2)}\nThank you for shopping with Trendora ❤️`);
+    cart.length = 0;
+    renderCart();
+}
+function formatINR(amount) {
+    return new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' }).format(amount);
+}
+
+
+</script>
+
+
+
+</body>
+</html>
+
+
